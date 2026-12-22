@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PhoneConnect Message</title>
+  <link rel="stylesheet" href="message-hud.css" />
+  <script src="contact-avatar.js" defer></script>
+  <script src="message-hud.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 6.69 2 11.24c0 2.45 1.31 4.65 3.39 6.16-.17 1.36-.79 2.52-1.52 3.29-.18.19-.05.51.21.48 1.78-.14 3.49-.73 4.7-1.5 1.01.21 2.09.32 3.22.32 5.52 0 10-3.69 10-8.24C22 6.69 17.52 3 12 3z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18.3 5.71 12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.29 19.71 2.88 18.29 9.17 12 2.88 5.71 4.29 4.29 10.59 10.6l6.3-6.31z"/></symbol>
+  </svg>
+
+  <div class="msg-frame">
+    <div id="msg-card" class="msg-card" role="button" tabindex="0" aria-label="Open message">
+      <button id="msg-close" class="msg-close" type="button" title="Dismiss" aria-label="Dismiss notification">
+        <svg><use href="#i-close" /></svg>
+      </button>
+
+      <div class="msg-row">
+        <div class="msg-avatar-wrap">
+          <div id="msg-avatar" class="msg-avatar"></div>
+          <div class="msg-app-badge" aria-hidden="true">
+            <svg><use href="#i-message" /></svg>
+          </div>
+        </div>
+
+        <div class="msg-content">
+          <div class="msg-head">
+            <span id="msg-sender" class="msg-sender"></span>
+            <span class="msg-time">now</span>
+          </div>
+          <div id="msg-body" class="msg-body"></div>
+
+          <div id="msg-otp-row" class="msg-otp-row hidden">
+            <span id="msg-otp-pill" class="msg-otp-pill"></span>
+            <button id="msg-copy" class="msg-copy-btn" type="button">
+              <svg><use id="msg-copy-icon" href="#i-copy" /></svg>
+              <span id="msg-copy-label">Copy to clipboard</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
